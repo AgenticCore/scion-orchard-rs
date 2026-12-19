@@ -1,0 +1,13 @@
+[package]
+name = "orchard-governance"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[dependencies]
+orchard-core = { path = "../orchard-core" }
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,18 @@
+# Drop-in TLS / mTLS reverse proxy for scion-orchard
+# Run: caddy run --config deploy/Caddyfile
+# Pairs with: ORCHARD_REQUIRE_TLS=1 ORCHARD_SERVER_TOKEN=... orchard server start --host 127.0.0.1 --port 8420
+
+orchard.example.com {
+    # Optional mTLS client certificate enforcement (uncomment for internal enterprise fleets):
+    # tls {
+    #     client_auth {
+    #         mode require_and_verify
+    #         trusted_ca_cert_file /etc/orchard/client-ca.pem
+    #     }
+    # }
+
+    reverse_proxy 127.0.0.1:8420 {
+        header_up X-Forwarded-Proto https
+        header_up Host {host}
+    }
+}

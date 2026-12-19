@@ -1,0 +1,41 @@
+[Unit]
+Description=Scion Orchard Hardened Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=orchard
+Group=orchard
+ExecStart=/usr/local/bin/orchard server start --host 127.0.0.1 --port 8420 --store /var/lib/orchard/store
+Restart=on-failure
+RestartSec=3
+
+# Security & Production Perimeter Environment
+Environment=ORCHARD_REQUIRE_TLS=1
+Environment=ORCHARD_RATE_LIMIT_PER_MIN=300
+Environment=ORCHARD_LOCK_WAIT_MS=5000
+Environment=ORCHARD_MCP_SANDBOX_ROOT=/var/lib/orchard
+Environment=ORCHARD_ACCESS_LOG=/var/log/orchard/access.jsonl
+Environment=ORCHARD_ANCHOR_MIRROR_PATH=/var/backups/orchard-witness/anchors.json
+EnvironmentFile=-/etc/orchard/secrets.env
+
+# Kernel-Level Process Sandboxing (systemd + seccomp + filesystem isolation)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ReadWritePaths=/var/lib/orchard /var/log/orchard /var/backups/orchard-witness
+
+[Install]
+WantedBy=multi-user.target

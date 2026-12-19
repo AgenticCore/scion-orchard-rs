@@ -1,0 +1,10 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Results of test and measurement runs. They are written again by every run.
+out/
+
+# A working folder's own state, and key folders. Never commit a key.
+.orchard/
+*.key

@@ -1,0 +1,23 @@
+[package]
+name = "orchard-graph"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[dependencies]
+flate2.workspace = true
+hex.workspace = true
+orchard-core = { path = "../orchard-core" }
+rayon.workspace = true
+regex.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+orchard-vcs = { path = "../orchard-vcs" }

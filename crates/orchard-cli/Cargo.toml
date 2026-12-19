@@ -1,0 +1,24 @@
+[package]
+name = "orchard-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "orchard"
+path = "src/main.rs"
+
+[dependencies]
+orchard-core = { path = "../orchard-core" }
+orchard-vcs = { path = "../orchard-vcs" }
+orchard-governance = { path = "../orchard-governance" }
+orchard-graph = { path = "../orchard-graph" }
+orchard-work = { path = "../orchard-work" }
+orchard-net = { path = "../orchard-net" }
+chrono.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
